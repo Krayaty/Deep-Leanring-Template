@@ -1,0 +1,34 @@
+{
+    "recommendations": [
+        //Python
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.debugpy",
+        "gnramsay.create-python-module",
+        "charliermarsh.ruff",
+        "astral-sh.ty",
+        //Markup and -down languages
+        "yzhang.markdown-all-in-one",
+        "tamasfe.even-better-toml",
+        "redhat.vscode-yaml",
+        "redhat.vscode-xml",
+        "zainchen.json",
+        //Git
+        "eamodio.gitlens",
+        "codezombiech.gitignore",
+        "github.copilot-chat",
+        "donjayamanne.githistory",
+        "mhutchie.git-graph",
+        "ziyasal.vscode-open-in-github",
+        "waderyan.gitblame",
+        //Containerization
+        "ms-azuretools.vscode-docker",
+        "ms-azuretools.vscode-containers",
+        "ms-vscode-remote.remote-containers",
+        //Other
+        "elagil.pre-commit-helper",
+        "ultram4rine.vscode-choosealicense",
+        "manishsencha.readme-preview",
+        "fill-labs.dependi",
+    ]
+}

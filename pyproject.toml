@@ -1,0 +1,68 @@
+[project]
+# TODO Change the name to the name of your project.
+name = "dl-template"
+# TODO Specify the version of your project.
+version = "0.1.0"
+# TODO Describe what your project does.
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+
+# TODO Specify who the authors and maintainers of the project are. You can add multiple entries if needed. 
+authors = [
+    { name = "Fabian Schwickert", email = "fabian.schwickert@me.com" }
+]
+maintainers = [
+    { name = "Fabian Schwickert", email = "fabian.schwickert@me.com" }
+]
+
+# TODO Specify dependencies that are required to run your project.
+dependencies = [
+    "hydra-core>=1.3, <1.4",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=9.0, <9.1",
+  "pytest-cov>=7.0, <7.1",
+  "ruff>=0.15, <0.16",
+  "ty>=0.0.18, <0.1",
+  "pre-commit>=4.5, <4.6",
+]
+
+cpu = [
+  "torch>=2.10.0, <2.10",
+  "torchvision>=0.24, <0.25",
+]
+cu130 = [
+  "torch>=2.9, <2.10",
+  "torchvision>=0.24, <0.25",
+]
+
+[tool.uv]
+conflicts = [
+  [
+    { extra = "cpu" },
+    { extra = "cu130" },
+  ],
+]
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cpu", extra = "cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+  { index = "pytorch-cu130", extra = "cu130", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+torchvision = [
+  { index = "pytorch-cpu", extra = "cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+  { index = "pytorch-cu130", extra = "cu130", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
